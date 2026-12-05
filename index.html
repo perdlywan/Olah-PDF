@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com data: blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>OlahPDF — 40 Alat PDF & Konverter Dokumen Online</title>
+  <meta name="description" content="40 alat PDF & konverter dokumen lengkap berbasis web (Kompres, Konversi, OCR, PDF ke Word/Excel/PPT, Atur, Sunting, Tanda Tangan, Lindungi) — 100% aman di browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#/" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="#E5322D" />
+              <path d="M9 8h7l4 4v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" />
+              <path d="M15 8v5h5" fill="none" stroke="#fff" stroke-width="1.8" />
+            </svg>
+          </span>
+          <span class="brand-name">OlahPDF</span>
+        </a>
+
+        <button type="button" id="mega-toggle-btn" class="nav-tools-btn" aria-expanded="false" aria-controls="mega-menu-panel">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="2" width="4" height="4" rx="1"/><rect x="8" y="2" width="4" height="4" rx="1"/><rect x="14" y="2" width="4" height="4" rx="1"/>
+            <rect x="2" y="8" width="4" height="4" rx="1"/><rect x="8" y="8" width="4" height="4" rx="1"/><rect x="14" y="8" width="4" height="4" rx="1"/>
+            <rect x="2" y="14" width="4" height="4" rx="1"/><rect x="8" y="14" width="4" height="4" rx="1"/><rect x="14" y="14" width="4" height="4" rx="1"/>
+          </svg>
+          <span>Alat</span>
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="5 8 10 13 15 8" />
+          </svg>
+        </button>
+
+        <nav class="nav-quick" aria-label="Pintasan populer">
+          <a href="#/mengompres-pdf">Kompres</a>
+          <a href="#/pengonversi-pdf">Konversi</a>
+          <a href="#/menggabungkan-pdf">Gabung</a>
+          <a href="#/edit-pdf">Edit</a>
+          <a href="#/tanda-tangani-pdf">Tanda Tangan</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <span class="privacy-pill" title="Semua file diproses lokal di browser Anda dan tidak diunggah ke server">
+          🔒 100% Lokal di Browser
+        </span>
+        <button type="button" id="theme-toggle" class="icon-btn-nav" title="Ganti tema Terang/Gelap" aria-label="Ganti tema">
+          🌓
+        </button>
+      </div>
+    </div>
+
+    <div id="mega-menu-panel" class="mega-menu-panel hidden" role="region" aria-label="Semua Alat PDF">
+      <div class="mega-menu-inner">
+        <div id="mega-menu-grid" class="tools-six-col"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section id="home-view">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>Semua Alat PDF &amp; Konverter Dokumen</h1>
+            <p>40 alat lengkap untuk kompres, konversi, OCR, atur halaman, sunting, tanda tangan, hingga enkripsi PDF — berjalan langsung di browser Anda.</p>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"/><line x1="14" y1="14" x2="18" y2="18"/>
+            </svg>
+            <input type="search" id="tool-search" placeholder="Cari alat (cth: OCR, Word, Gabung, Tanda Tangan)..." aria-label="Cari alat" />
+          </div>
+        </div>
+        <div id="recent-strip" class="recent-strip hidden"></div>
+      </div>
+
+      <div class="directory-card">
+        <div id="home-tools-grid" class="tools-six-col"></div>
+      </div>
+    </section>
+
+    <section id="tool-view" class="hidden"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>OlahPDF</strong> — Suite Konverter &amp; Editor PDF 40-in-1</span>
+      <span class="muted">Pemrosesan dilakukan 100% secara client-side di browser Anda.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
